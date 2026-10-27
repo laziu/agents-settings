@@ -196,6 +196,22 @@ function Test-SettingsLink {
     return $targetFull.StartsWith("$script:SettingsRoot\", [System.StringComparison]::OrdinalIgnoreCase)
 }
 
+# Fail before touching anything: a failed link after an UNLINK would leave the target half-installed.
+function Assert-SymbolicLinkPrivilege {
+    $probeTarget = Join-Path ([System.IO.Path]::GetTempPath()) "agents-settings-probe-$script:Timestamp"
+    $probeLink = "$probeTarget.link"
+    New-Item -ItemType File -Path $probeTarget -Force | Out-Null
+    try {
+        New-Item -ItemType SymbolicLink -Path $probeLink -Target $probeTarget | Out-Null
+    }
+    catch {
+        throw "Cannot create symbolic links. Enable Developer Mode or run PowerShell as Administrator. $($_.Exception.Message)"
+    }
+    finally {
+        Remove-Item -LiteralPath $probeLink, $probeTarget -Force -ErrorAction SilentlyContinue
+    }
+}
+
 # Link each child separately so tool-managed entries can share the directory.
 function Add-ChildLinks {
     param(
@@ -284,6 +300,10 @@ $localEnvironmentProfile = Join-Path $sharedAgentsHome "context\local-environmen
 
 if (-not (Test-Path -LiteralPath $localEnvironmentGenerator)) {
     throw "Local environment generator not found: $localEnvironmentGenerator"
+}
+
+if (-not $DryRun) {
+    Assert-SymbolicLinkPrivilege
 }
 
 & $localEnvironmentGenerator -OutputPath $localEnvironmentProfile -DryRun:$DryRun
