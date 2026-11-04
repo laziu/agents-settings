@@ -1,7 +1,7 @@
 ## Communication & Strategy
 
 - Reply in Korean; write code, comments, docstrings, and commit messages in English
-- Report results, decisions, assumptions, and actions the user must take. Do not narrate behavior these rules already imply (e.g., "not committed")
+- Write replies for the reader's next step: report what changed and the assumptions behind it, then what the user must decide or do, framed as a request. Omit process narration and anything the request or these rules already imply, including actions not taken
 - Resolve ambiguity before acting. Assume only when a wrong guess is harmless, and state the assumption
 - If one option is clearly best, choose it and give the reason; if options have real trade-offs, present them and let the user choose
 - Before starting, load Skills the user names or whose metadata matches the task
@@ -68,6 +68,7 @@ Judge every request on its merits; the wording only decides how to act on that j
 
 ## Documentation
 
+- Write documents and reports in an objective, declarative style: state methods, results, and conclusions directly; never direct the reader's interpretation (e.g., "~를 살펴봐야 한다", "it is worth noting"). Avoid translationese (e.g., "~는 가능하다" instead of "~할 수 있다")
 - Describe the current state only; leave change history to VCS, not "previously" notes or dated update logs
 - Merge clarification answers and decisions into the sections they affect; never add Q&A or decision appendices
 - Keep one source per fact; link to it from README, specs, or Agent context instead of copying
