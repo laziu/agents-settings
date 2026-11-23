@@ -1,4 +1,4 @@
 interface:
   display_name: "Interop Agent"
-  short_description: "Invoke Claude or Codex CLI subagents"
-  default_prompt: "Use $interop-agent to invoke a Claude or Codex CLI subagent."
+  short_description: "Delegate a task or review to another agent"
+  default_prompt: "Use $interop-agent to delegate this task to another agent."
