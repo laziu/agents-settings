@@ -1,6 +1,6 @@
 ---
 name: version-control
-description: Create commits or changelists, or merge branches
+description: Create commits or changelists, merge branches, or apply a change step by step for the user to review and commit
 ---
 
 # Version Control
@@ -9,8 +9,19 @@ description: Create commits or changelists, or merge branches
 
 - Commit only the staged index when it is non-empty; otherwise group the worktree into logical units and commit one unit at a time
 - Split formatting, refactors, behavior changes, and dependency updates into separate units when practical; use patch staging for mixed files
+- Keep mechanical substitutions (a rename and every text replacement that follows from it) in one unit with nothing else, so its diff can be checked by pattern; put content changes to the same files in a later unit
 - Perforce: one pending changelist per logical unit
 - Stop on secrets, conflicts outside a merge flow, or a hunk that cannot be split safely
+
+## Stepwise Changes
+
+When the user wants to review and commit a change step by step:
+
+1. Split the plan into steps that are one Change Records unit each, and show the list
+2. Order the steps so the repository works after each one; delete a file only after every step that reads it
+3. Apply one step per response: verify it, stage only the changes the step made, suggest a commit message, and stop. Do not commit. When a file also holds changes from outside the step, stage the step's hunks alone and leave the rest unstaged
+4. Apply requested corrections within the same step and restage
+5. On resume, check the repository state first; the user may have split or amended the commit
 
 ## Merge Flow
 
