@@ -64,7 +64,7 @@ if ([string]::IsNullOrWhiteSpace($OutputPath)) {
     $OutputPath = Join-Path $agentsHome "context\local-environment.md"
 }
 
-$ownedKeys = @("Platform", "Shell", "Bash", "POSIX shell", "Text search", "Files", "JSON", "VCS", "Scripting", "JavaScript", "Raster", "Media")
+$ownedKeys = @("Platform", "Shell", "Bash", "POSIX shell", "Text search", "Files", "JSON", "VCS", "Scripting", "JavaScript", "Raster", "Media", "Agent CLIs")
 
 function Get-LineKey {
     param([string]$Line)
@@ -200,6 +200,9 @@ $gitProbe = Invoke-Probe -Command "git" -Arguments @("--version")
 $nodeProbe = Invoke-Probe -Command "node" -Arguments @("--version")
 $bunProbe = Invoke-Probe -Command "bun" -Arguments @("--version")
 $ffmpegProbe = Invoke-Probe -Command "ffmpeg" -Arguments @("-version")
+$agentClis = @("claude", "codex", "copilot", "agy", "gemini", "opencode", "cursor-agent", "aider") | Where-Object {
+    -not [string]::IsNullOrWhiteSpace((Invoke-Probe -Command $_ -Arguments @("--version")))
+}
 
 $pythonInvocation = $null
 $pythonPrefix = @()
@@ -322,6 +325,13 @@ if ([string]::IsNullOrWhiteSpace($ffmpegProbe)) {
 }
 else {
     $lines += '- Media: `ffmpeg`'
+}
+
+if (@($agentClis).Count -eq 0) {
+    $lines += '- Agent CLIs: unresolved'
+}
+else {
+    $lines += ('- Agent CLIs: {0}' -f ((@($agentClis) | ForEach-Object { '`{0}`' -f $_ }) -join ', '))
 }
 
 if ($action -eq "MERGE") {

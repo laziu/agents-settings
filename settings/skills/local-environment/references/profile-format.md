@@ -4,7 +4,7 @@ Use this file as the output contract for both generators.
 
 ## Rules
 
-- Cache one currently selected method per task.
+- Cache one currently selected method per task. `Agent CLIs` is the exception: it lists every agent CLI that starts, because the caller chooses the target.
 - Include only cross-project choices that avoid repeated probing or failed commands.
 - Probe software to resolve decisions; do not emit an inventory or versions.
 - Do not list unused alternatives. If a selection fails, rerun the generator and replace it with the newly resolved method.
@@ -41,4 +41,5 @@ Generated: `2026-07-13T19:32:24+09:00`; project/session context wins.
 - JavaScript: `node`
 - Raster: `magick`
 - Media: `ffmpeg`
+- Agent CLIs: `claude`, `codex`
 ```

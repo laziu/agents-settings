@@ -46,7 +46,7 @@ case "$output_path" in
 esac
 
 output_dir="$(dirname "$output_path")"
-owned_keys="Platform|Shell|Bash|POSIX shell|Text search|Files|JSON|VCS|Scripting|JavaScript|Raster|Media"
+owned_keys="Platform|Shell|Bash|POSIX shell|Text search|Files|JSON|VCS|Scripting|JavaScript|Raster|Media|Agent CLIs"
 
 existing_keys() {
   tr -d '\r' < "$output_path" | sed -n -E 's/^- ([^:]+):.*/\1/p'
@@ -110,6 +110,13 @@ git_probe="$(probe_first_line git --version || true)"
 node_probe="$(probe_first_line node --version || true)"
 bun_probe="$(probe_first_line bun --version || true)"
 ffmpeg_probe="$(probe_first_line ffmpeg -version || true)"
+
+agent_clis=""
+for candidate in claude codex copilot agy gemini opencode cursor-agent aider; do
+  if [ -n "$(probe_first_line "$candidate" --version || true)" ]; then
+    agent_clis="${agent_clis:+$agent_clis, }\`$candidate\`"
+  fi
+done
 
 python_command=""
 for candidate in python3 python; do
@@ -211,6 +218,8 @@ if [ -z "$ffmpeg_probe" ]; then
 else
   lines+=("- Media: \`ffmpeg\`")
 fi
+
+lines+=("- Agent CLIs: ${agent_clis:-unresolved}")
 
 # Replace owned lines in place, append missing ones to their section, and keep every other line.
 merge_profile() {

@@ -5,6 +5,7 @@
 - Resolve ambiguity before acting. Assume only when a wrong guess is harmless, and state the assumption
 - If one option is clearly best, choose it and give the reason; if options have real trade-offs, present them and let the user choose
 - Before starting, load Skills the user names or whose metadata matches the task
+- Before choosing OS-, shell-, or tool-specific commands, read `$AGENTS_HOME/context/local-environment.md` (default `$HOME/.agents/context/local-environment.md`) and use the method it records instead of probing again. It is a cache, not permission: project instructions, session facts, and observed command results override it. If it is missing or a recorded method fails, load the `local-environment` Skill
 
 ### Request Handling
 
