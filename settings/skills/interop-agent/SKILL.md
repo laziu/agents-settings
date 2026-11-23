@@ -1,9 +1,9 @@
 ---
-name: agent-cli
+name: interop-agent
 description: Invoke Claude or Codex CLI subagents with bounded permissions
 ---
 
-# Agent CLI
+# Interop Agent
 
 Provide the mechanics for invoking another AI Agent through its CLI.
 

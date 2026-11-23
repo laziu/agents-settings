@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interop Agent"
+  short_description: "Invoke Claude or Codex CLI subagents"
+  default_prompt: "Use $interop-agent to invoke a Claude or Codex CLI subagent."
