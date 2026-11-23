@@ -1,6 +1,6 @@
 ---
 name: version-control
-description: Create commits or changelists, merge branches, or edit files under lock-based VCS such as Perforce
+description: Create commits or changelists, or merge branches
 ---
 
 # Version Control
@@ -9,13 +9,8 @@ description: Create commits or changelists, merge branches, or edit files under 
 
 - Commit only the staged index when it is non-empty; otherwise group the worktree into logical units and commit one unit at a time
 - Split formatting, refactors, behavior changes, and dependency updates into separate units when practical; use patch staging for mixed files
+- Perforce: one pending changelist per logical unit
 - Stop on secrets, conflicts outside a merge flow, or a hunk that cannot be split safely
-
-## Lock-Based VCS
-
-- `p4 edit`/`add`/`delete` (or the native checkout) is allowed for files in scope; on failure, stop and report the exact command and error
-- Use the existing workspace, client, and stream
-- Perforce: one pending changelist per logical unit; never submit, shelve, revert, or clean unless explicitly requested
 
 ## Merge Flow
 

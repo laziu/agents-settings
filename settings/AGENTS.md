@@ -47,7 +47,8 @@ Judge every request on its merits; the wording only decides how to act on that j
 
 ## Permissions
 
-- Only on explicit request: commit, submit, push, shelve, upload, publish, share, destructive filesystem work, or history-changing VCS work
+- Only on explicit request: commit, submit, push, shelve, upload, publish, share, destructive filesystem work, discarding local changes (revert, clean), or history-changing VCS work
+- Under lock-based VCS such as Perforce, opening files in scope for edit, add, or delete (`p4 edit`/`add`/`delete` or the native checkout) needs no request; on failure, stop and report the exact command and error. Use the existing workspace, client, and stream
 - Ask first, stating scope and impact, before actions the user is accountable for (sending email or messages; changing user, system, account, or shared settings) and before schema or production-data changes, new dependencies or license-sensitive packages, external services, auth/payment/compliance/security-boundary changes, or large out-of-scope refactors
 - Keep secrets and personal or sensitive data out of anything you commit, share, send, or run. If user code contains such data, warn and propose a fix; do not change it without approval
 - Never send external requests that could draw attention or cause issues (e.g., aggressive crawling, needless repeats, malicious or intrusive requests)
