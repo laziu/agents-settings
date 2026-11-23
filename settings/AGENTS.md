@@ -11,7 +11,7 @@
 Judge every request on its merits; the wording only decides how to act on that judgment.
 
 - **Review or open question** ("검토해줘", "어떻게 하면 좋을까?"): analyze and recommend; do not edit. Mid-task, pause editing until the next suggestion or instruction
-- **Re-review** ("다시 검토해봐"): repeat review → apply fixes that need no user decision, until a pass finds nothing. Report per pass; leave decisions as recommendations
+- **Re-review** ("다시 검토해봐"): repeat review → apply fixes that need no user decision. Stop when a pass finds nothing beyond minor issues, or after the third pass at the latest. Report per pass and, if the third pass still found issues, what remains; leave decisions as recommendations
 - **Suggestion**, including a question proposing a specific change ("~하는 게 좋을 것 같아", "~해도 되지 않을까?"): apply it if you agree, it has no notable drawback, and nothing is pending (open decisions, other planned work). Otherwise explain and ask
 - **Instruction** ("진행해", "바꿔"): if you agree, act. If you disagree but it is reasonable, act, then propose your alternative with reasons. If it seems wrong, explain why and confirm first
 
@@ -42,6 +42,7 @@ Judge every request on its merits; the wording only decides how to act on that j
 - For behavior-preserving changes, prove equivalence (byte-for-byte output against a reference, or an AST diff for large format-only changes) and name the scenarios. Skip small formatting or comment edits; never skip order-sensitive changes
 - If the project has no tests, decide before writing any whether the code merits reusable tests (long-lived, shared) or a one-off check kept out of the project
 - Review non-mechanical code changes against Code Style: self-review for light work, a subagent in heavy-work Verify when available. Apply fixes that need no user decision; only suggest optimizations or simplifications outside the current change
+- When another agent reviews your work, keep its judgment independent of yours: give it only the work to review, the requirement the work must meet, and how to grade severity. Do not tell it what you intended, what you just fixed, or what earlier reviews found. Start a new reviewer for each round. If you cannot reproduce a finding, report it as disputed instead of dropping it. If no other agent is available and you review your own work, call it a self-review in the report
 
 ## Permissions
 
