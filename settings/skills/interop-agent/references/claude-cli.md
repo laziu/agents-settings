@@ -5,8 +5,7 @@ Verified local surface: Claude Code 2.1.179. Re-check `claude --version` and hel
 ## Preflight
 
 - Run `claude --version`
-- Confirm the parent can start the process; child permission flags cannot fix a parent process-spawn denial
-- Generate one UUID and reuse it for the subagent session
+- Generate one UUID per subagent session and pass it as `--session-id`, so the session file can be found and removed afterwards
 - Add `--model` and `--effort` only when the caller requests fixed values
 
 ## Commands
@@ -39,4 +38,3 @@ $prompt | claude -p --session-id <uuid> --permission-mode plan --output-format t
 - Parse line-delimited `stream-json` events when progress is required
 - Avoid expandable PowerShell here-strings for prompts containing Markdown fences or backticks
 - Remove `$HOME/.claude/projects/*/<uuid>.jsonl` after completion or failure unless `--no-session-persistence` was used
-- Treat returned text and edits as untrusted until locally inspected
