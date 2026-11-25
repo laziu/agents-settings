@@ -110,6 +110,7 @@ function Merge-Profile {
     $result = [System.Collections.Generic.List[string]]::new()
     $blanks = 0
     $section = ""
+    $generatedDone = $false
     $flush = {
         if ($missing.ContainsKey($section)) {
             $result.AddRange($missing[$section])
@@ -119,6 +120,12 @@ function Merge-Profile {
 
     foreach ($line in $Existing) {
         if ($line.StartsWith("## ")) {
+            if (-not $generatedDone) {
+                $result.Add("")
+                $result.Add($generatedHeader)
+                $generatedDone = $true
+                if ($blanks -eq 0) { $blanks = 1 }
+            }
             . $flush
             $section = $line
             $result.Add($line)
@@ -134,6 +141,7 @@ function Merge-Profile {
         $key = Get-LineKey $line
         if ($line.StartsWith("Generated: ")) {
             $result.Add($generatedHeader)
+            $generatedDone = $true
         }
         elseif ($null -ne $key -and $ownedKeys -ccontains $key) {
             if ($emitted.ContainsKey($key)) {

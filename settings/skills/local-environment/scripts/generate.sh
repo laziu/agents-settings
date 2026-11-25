@@ -245,11 +245,14 @@ merge_profile() {
       next
     }
     FNR == 1 { section = "" }
-    /^## / { flush(); section = $0; print; next }
+    /^## / {
+      if (!generated_done) { print ""; print generated; generated_done = 1; if (blanks == 0) blanks = 1 }
+      flush(); section = $0; print; next
+    }
     /^$/ { blanks++; next }
     {
       for (; blanks > 0; blanks--) print ""
-      if ($0 ~ /^Generated: /) { print generated; next }
+      if ($0 ~ /^Generated: /) { print generated; generated_done = 1; next }
       if ($0 ~ /^- [^:]+:/ && line_key($0) in is_owned) {
         if (line_key($0) in emitted) print emitted[line_key($0)]
         next
