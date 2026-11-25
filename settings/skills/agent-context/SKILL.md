@@ -1,6 +1,6 @@
 ---
 name: agent-context
-description: Agent context placement, cleanup, and durable behavior updates
+description: Decide where an agent rule belongs, or clean up AGENTS.md, CLAUDE.md, Skills, and their references. Use when adding, moving, or removing agent instructions.
 ---
 
 # Agent Context
