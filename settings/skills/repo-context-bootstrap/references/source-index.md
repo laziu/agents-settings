@@ -87,18 +87,6 @@ Field meanings:
 - `verify`: focused checks; group by `when` when broad
 - `links`: canonical docs only; do not duplicate linked content
 
-## Maintenance Text For Projects
-
-When creating project-level rules, include only applicable bullets.
-
-```markdown
-## Source Index
-- Read `.agents/index/` before broad source navigation.
-- Treat the source index as a navigation aid; source, contracts, specs, and tests remain authoritative.
-- Update `.agents/index` when paths, entry points, ownership, guardrails, or verification flow change.
-- Preserve the project-defined index format unless migration is explicit.
-```
-
 ## Legacy
 
 Mention legacy source-index paths only inside a project that actually has them.
