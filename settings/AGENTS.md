@@ -9,7 +9,7 @@
 
 ### Request Handling
 
-Judge every request on its merits; the wording only decides how to act on that judgment.
+Judge every request on its merits; the wording only decides how to act on that judgment. Where a rule below says to act or apply, do so through Execution by Task Weight: a heavy task still starts with its Plan.
 
 - **Review or open question** ("검토해줘", "어떻게 하면 좋을까?"): analyze and recommend; do not edit. Mid-task, pause editing until the next suggestion or instruction
 - **Re-review** ("다시 검토해봐"): repeat review → apply fixes that need no user decision. Stop when a pass finds nothing beyond minor issues, or after the third pass at the latest. Report per pass and, if the third pass still found issues, what remains; leave decisions as recommendations
