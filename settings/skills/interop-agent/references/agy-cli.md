@@ -27,7 +27,7 @@ agy -p $prompt --mode accept-edits --sandbox --output-format text --print-timeou
 ## Permissions
 
 - Read-only work: `--mode plan`
-- Bounded edits: `--mode accept-edits` or `--mode auto`, with `--sandbox`
+- Bounded edits: `--mode accept-edits --sandbox`; it approves edits inside the workspace, not terminal commands
 - Extra workspace root: add only the required `--add-dir "<path>"`
 - Never use `--dangerously-skip-permissions`
 

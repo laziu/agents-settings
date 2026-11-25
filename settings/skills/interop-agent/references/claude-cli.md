@@ -26,7 +26,7 @@ $prompt | claude -p --session-id <uuid> --permission-mode plan --output-format t
 
 - No repo access: `--permission-mode plan --tools "" --no-session-persistence`
 - Read-only repo work: `--permission-mode plan --add-dir "<repo>"`
-- Bounded edits: `--permission-mode auto --add-dir "<repo>"` or `--permission-mode acceptEdits --add-dir "<repo>"`
+- Bounded edits: `--permission-mode acceptEdits --add-dir "<repo>"`; it approves edits and filesystem commands (`mkdir`, `mv`, `rm`) inside those directories, not other shell commands
 - Never use `bypassPermissions` or `--dangerously-skip-permissions`
 - `--add-dir` grants path access but does not replace permission-mode and tool restrictions
 
