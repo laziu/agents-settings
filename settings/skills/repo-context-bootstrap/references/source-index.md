@@ -2,8 +2,6 @@
 
 Use when `repo-context-bootstrap` creates or refreshes project-level source navigation context.
 
-Generated project context must not depend on this user-level harness path. Inline only the rules the target project needs.
-
 ## Ownership
 
 - Project-level `AGENTS.md`, `CLAUDE.md`, or `.agents/index/` owns the active source index format
@@ -90,5 +88,3 @@ Field meanings:
 ## Legacy
 
 Mention legacy source-index paths only inside a project that actually has them.
-
-Do not add user-level fallback paths to generated project context.
