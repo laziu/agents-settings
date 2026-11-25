@@ -63,7 +63,7 @@ if [ -s "$output_path" ]; then
     fi
   done
   if [ -z "$merge_error" ]; then
-    duplicate_key="$(existing_keys | grep -xE "$owned_keys" | sort | uniq -d | head -n 1)"
+    duplicate_key="$(existing_keys | { grep -xE "$owned_keys" || true; } | sort | uniq -d | sed -n '1p')"
     if [ -n "$duplicate_key" ]; then
       merge_error="duplicate '- $duplicate_key:'"
     fi
@@ -145,7 +145,7 @@ fi
 lines=(
   "# Local Environment"
   ""
-  "Generated: \`$(date '+%Y-%m-%dT%H:%M:%S%z')\`; project/session context wins."
+  "Generated: \`$(date '+%Y-%m-%dT%H:%M:%S%z' | sed -E 's/([0-9]{2})$/:\1/')\`; project/session context wins."
   ""
   "## Host"
   ""
