@@ -223,7 +223,8 @@ lines+=("- Agent CLIs: ${agent_clis:-unresolved}")
 
 # Replace owned lines in place, append missing ones to their section, and keep every other line.
 merge_profile() {
-  awk -v owned="$owned_keys" -v present="$(existing_keys | paste -sd '|' -)" '
+  awk -v owned="$owned_keys" -v present="$(existing_keys | paste -sd '|' -)" \
+    -v generated_done="$(tr -d '\r' < "$output_path" | grep -c '^Generated: ' || true)" '
     BEGIN {
       n = split(owned, list, "|"); for (i = 1; i <= n; i++) is_owned[list[i]] = 1
       n = split(present, list, "|"); for (i = 1; i <= n; i++) is_present[list[i]] = 1
@@ -252,7 +253,7 @@ merge_profile() {
     /^$/ { blanks++; next }
     {
       for (; blanks > 0; blanks--) print ""
-      if ($0 ~ /^Generated: /) { print generated; generated_done = 1; next }
+      if ($0 ~ /^Generated: /) { print generated; next }
       if ($0 ~ /^- [^:]+:/ && line_key($0) in is_owned) {
         if (line_key($0) in emitted) print emitted[line_key($0)]
         next

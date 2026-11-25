@@ -110,7 +110,7 @@ function Merge-Profile {
     $result = [System.Collections.Generic.List[string]]::new()
     $blanks = 0
     $section = ""
-    $generatedDone = $false
+    $generatedDone = @($Existing | Where-Object { $_.StartsWith("Generated: ") }).Count -gt 0
     $flush = {
         if ($missing.ContainsKey($section)) {
             $result.AddRange($missing[$section])
@@ -141,7 +141,6 @@ function Merge-Profile {
         $key = Get-LineKey $line
         if ($line.StartsWith("Generated: ")) {
             $result.Add($generatedHeader)
-            $generatedDone = $true
         }
         elseif ($null -ne $key -and $ownedKeys -ccontains $key) {
             if ($emitted.ContainsKey($key)) {
