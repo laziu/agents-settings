@@ -31,5 +31,5 @@ When asked to merge a source branch into a target branch:
 2. Stop if out-of-scope dirty or staged work exists
 3. Check out the target and run `git merge --no-ff --no-commit <source>`
 4. If clean, commit the merge; never fast-forward
-5. On conflicts, abort the merge, check out the source, and commit fixes there without taking content from the target
+5. On conflicts, abort the merge, check out the source, and commit fixes there without taking content from the target; leave a conflict that cannot be resolved that way unfixed and report its files
 6. Stop on the source branch so the user can run an interactive rebase; retry the merge only on explicit follow-up
