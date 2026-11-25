@@ -17,7 +17,7 @@ Select only rules supported by the target project, plus the user defaults below 
 - Exact editor target, platform, configuration, project path, and repo build command
 - Exact automation, cook, package, or focused test command that the project uses
 - Project log path and any project-owned log scanner
-- A retry or concurrency rule only when the project has an observed failure and approved recovery
+- A retry or concurrency rule beyond the user defaults only when the project has an observed failure and approved recovery
 
 ## Editor Coordination
 

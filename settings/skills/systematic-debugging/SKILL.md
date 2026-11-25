@@ -19,6 +19,7 @@ Find the root cause before changing suspected code.
 - State one concrete root-cause hypothesis and the evidence supporting it
 - Test one variable with the smallest useful experiment
 - If the result contradicts the hypothesis, discard it and investigate again rather than stacking fixes
+- After three materially different failed hypotheses, stop and reassess assumptions or architecture with the user
 
 ## Fix and Verify
 
@@ -26,4 +27,3 @@ Find the root cause before changing suspected code.
 - Run the targeted check and the smallest relevant broader check before reporting success
 - Remove temporary instrumentation unless it is useful production observability
 - Replace arbitrary sleeps with condition- or event-based waiting
-- After three materially different failed hypotheses, stop and reassess assumptions or architecture with the user

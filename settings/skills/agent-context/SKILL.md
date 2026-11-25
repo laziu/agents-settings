@@ -9,7 +9,7 @@ Use for Agent instructions, Skills, profiles, routing, and Agent-facing referenc
 
 ## Ownership
 
-- Profile `AGENTS.md` or `CLAUDE.md`: user-wide permissions and hard boundaries
+- Profile `AGENTS.md` or `CLAUDE.md`: user-wide permissions, hard boundaries, and rules most sessions need
 - Project `AGENTS.md` or `CLAUDE.md`: repo-local commands, structure, conventions, boundaries, and verification
 - Skill: reusable conditional workflow, tool integration, or non-obvious domain guardrail
 - Reference: detail loaded only from a named owner
