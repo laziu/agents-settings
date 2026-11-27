@@ -1,6 +1,6 @@
 # Copilot CLI Invocation
 
-Surface read from the help output of GitHub Copilot CLI 1.0.114; the commands below have not been run. Re-check `copilot --version` and help after upgrades.
+The commands below are read from the help output of GitHub Copilot CLI and have not been run.
 
 ## Preflight
 

@@ -26,8 +26,8 @@ Use the first that applies:
 ## Reference Upkeep
 
 - When the target had no reference, or a documented command or flag failed and you found the working form, finish the delegation first, then tell the user what differed and ask whether to record it. Never edit a reference without that approval
-- On approval, add or correct `references/<cli>-cli.md` in the shape of the existing ones: the version checked, preflight, commands, permission presets, and flags never to use
-- Record only what you ran or read in the help output, and say which
+- On approval, add or correct `references/<cli>-cli.md` in the shape of the existing ones: preflight, commands, permission presets, and flags never to use
+- Record only what you ran or read in the help output or the official documentation, and mark what was not run
 
 ## Boundaries
 

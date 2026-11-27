@@ -1,7 +1,5 @@
 # Codex CLI Invocation
 
-Verified local surface: `codex-cli 0.135.0`. Re-check `codex --version` and help after upgrades.
-
 ## Preflight
 
 - Run `codex --version`
@@ -43,7 +41,7 @@ $prompt | codex review --uncommitted -
 
 ## Persona And Results
 
-- `codex exec` has no direct `--agent` flag in the verified help
+- `codex exec` has no direct `--agent` flag
 - Put the persona contract in the prompt, or use an intentionally configured `--profile`
 - Do not assume `agents/*.toml` is selected automatically
 - Remove temporary final-output files after consuming them
