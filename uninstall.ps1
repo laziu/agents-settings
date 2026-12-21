@@ -285,6 +285,7 @@ if ($requested -contains "antigravity") {
     Remove-LinkIfOwned -Source $policySource -Destination (Join-Path $antigravityHome "GEMINI.md")
     Remove-DirectoryLinks -SourceDirectory $referencesSource -DestinationDirectory (Join-Path $antigravityHome "references")
     Remove-DirectoryLinks -SourceDirectory $skillsSource -DestinationDirectory (Join-Path $antigravityHome "skills") -LegacyLinks $legacySkillLinks
+    Remove-DirectoryLinks -SourceDirectory $sharedAgentsSource -DestinationDirectory (Join-Path $antigravityHome "agents") -LegacyLinks $legacySharedAgentLinks
 }
 
 if ($requested -contains "opencode") {

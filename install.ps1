@@ -442,6 +442,7 @@ if ($requested -contains "antigravity") {
     Install-Link -Source $policySource -Destination (Join-Path $antigravityHome "GEMINI.md") -Kind File
     Install-Link -Source $referencesSource -Destination (Join-Path $antigravityHome "references") -Kind Directory
     Add-ChildLinks -SourceDirectory $skillsSource -DestinationDirectory (Join-Path $antigravityHome "skills")
+    Add-ChildLinks -SourceDirectory $sharedAgentsSource -DestinationDirectory (Join-Path $antigravityHome "agents")
 }
 
 if ($requested -contains "opencode") {
