@@ -461,6 +461,7 @@ if has_target antigravity; then
   link_path "$POLICY_SOURCE" "$GEMINI_CONFIG_DIR/GEMINI.md"
   link_path "$REFERENCES_SOURCE" "$GEMINI_CONFIG_DIR/references"
   link_children "$SKILLS_SOURCE" "$GEMINI_CONFIG_DIR/skills"
+  link_children "$SHARED_AGENTS_SOURCE" "$GEMINI_CONFIG_DIR/agents"
 fi
 
 if has_target opencode; then
