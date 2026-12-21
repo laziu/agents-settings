@@ -17,6 +17,7 @@ Use this file as the output contract for both generators.
 - Replace owned lines in place, append missing ones to the end of their section, and drop owned keys the current generator does not emit
 - Restore a missing `Generated:` line above the first section
 - Keep every other line unchanged
+- `## Subscriptions` belongs to the user. Its `- Plans:` line lists the agent subscription plans on this machine, which the `agent-routing` Skill reads to choose models
 - Stop without writing when the title, `## Host`, or `## Tasks` heading is missing or an owned key repeats; tell the user to move the file to `local-environment.save.md`
 
 ## Example

@@ -1,0 +1,6 @@
+{
+  "defaultAgent": "claude",
+  "agents": {
+    "antigravity": { "argv": ["agy", "acp"] }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "autoApprove": [
+    "read", "search",
+    "ls", "tree", "pwd", "stat", "file", "du", "df", "which", "realpath", "readlink", "basename", "dirname",
+    "cat", "head", "tail", "wc", "rg", "grep", "diff", "sort", "uniq", "cut", "tr", "jq",
+    "date", "uname", "whoami", "id"
+  ],
+  "autoDeny": [],
+  "defaultAction": "escalate"
+}
