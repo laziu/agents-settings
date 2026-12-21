@@ -1,0 +1,4 @@
+interface:
+  display_name: "acpx"
+  short_description: "Talk to other agent sessions through acpx"
+  default_prompt: "Use $acpx to find or create an agent session and exchange work with it."
