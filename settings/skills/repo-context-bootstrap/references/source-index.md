@@ -1,17 +1,17 @@
 # Source Index Reference
 
-Use when `repo-context-bootstrap` creates or refreshes project-level source navigation context.
+Used by `repo-context-bootstrap` to create or refresh `.agents/index/`.
 
 ## Ownership
 
-- Project-level `AGENTS.md`, `CLAUDE.md`, or `.agents/index/` owns the active source index format
-- Existing project format wins unless the user explicitly requests migration or redesign
-- The source index is a navigation aid; source, contracts, specs, tests, and build files remain authoritative
-- Do not create a source index for trivial single-file projects unless requested
+- Project `AGENTS.md`, `CLAUDE.md`, or `.agents/index/` owns the active index format; the existing format wins unless the user explicitly requests migration or redesign.
+- The index aids navigation only; source, contracts, specs, tests, and build files remain authoritative.
+- Do not create a source index for trivial single-file projects unless requested.
+- Mention legacy source-index paths only in a project that has them.
 
 ## Default Shape
 
-Use this shape only when creating a new index with no project convention, or when the user explicitly requests this target.
+Use this layout only for a new index with no project convention, or when the user explicitly requests it:
 
 ```text
 .agents/index/
@@ -20,17 +20,8 @@ Use this shape only when creating a new index with no project convention, or whe
     <area>.yaml
 ```
 
-The index root owns:
-
-- Purpose
-- Reading algorithm
-- Active card format
-- Maintenance rules
-- Legacy migration notes when needed
-
-Cards own structured navigation data only.
-
-Keep long explanation in canonical project documents and link to it.
+- In the default layout, `README.md` is the index root and owns purpose, reading algorithm, active card format, maintenance rules, and legacy migration notes when needed.
+- Cards store navigation data only. Keep longer explanations in canonical project docs and link to them.
 
 ## Card Fields
 
@@ -39,52 +30,39 @@ Use fields in this order:
 ```yaml
 id: account-sync
 owner: Sync
-description: Remote account synchronization and local state updates.
-
+description: Remote account sync and local state updates.
 paths:
   - src/sync/**
-
 workflows:
   - pull remote account changes
   - persist synchronized state
-
 entry:
   - id: boundary
     description: Remote API and local storage contracts.
     read:
       - src/sync/contracts
-
   - id: runtime
     description: Fetch, reconcile, and persist flow.
     needs:
       - boundary
     read:
       - src/sync/runtime
-
 guardrails:
   - Remote IDs remain stable across local retries.
-
 verify:
   - when: reconciliation behavior changes
     run:
       - focused sync integration tests
-
 links:
   - docs/account-sync.md
 ```
 
-Field meanings:
-
-- `id`: stable kebab-case identifier matching the filename stem
-- `owner`: project, package, team, or responsibility owner
+- `id`: stable kebab-case ID matching the filename stem
+- `owner`: project, package, team, or owning role
 - `description`: concise routing hint
 - `paths`: explicit glob triggers; prefer repeated simple globs over brace syntax
-- `workflows`: natural-language triggers not captured by paths
+- `workflows`: natural-language triggers not covered by `paths`
 - `entry`: ordered read groups with `id`, `description`, optional `needs`, and `read`
 - `guardrails`: local ownership boundaries, migration traps, and non-obvious constraints
-- `verify`: focused checks; group by `when` when broad
+- `verify`: focused checks, grouped by `when` when broad
 - `links`: canonical docs only; do not duplicate linked content
-
-## Legacy
-
-Mention legacy source-index paths only inside a project that actually has them.
