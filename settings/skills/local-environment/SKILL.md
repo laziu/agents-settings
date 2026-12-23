@@ -1,17 +1,17 @@
 ---
 name: local-environment
-description: Generate or refresh the machine-local capability profile. Use when the profile is missing, a method it records fails, or its generators or capability scope change.
+description: Generate or refresh the machine-local capability profile. Use when it is missing, a recorded method fails, or the generators or capability scope change.
 ---
 
 # Local Environment
 
-The generators write the profile and print its path.
+The generator writes the profile and prints its path.
 
-1. If the profile is missing, run the generator from this Skill directory, then read the result:
+1. If the profile is missing, run the generator from this Skill directory and read the generated file:
    - PowerShell: `& "<skill-directory>\scripts\generate.ps1"`
    - Bash: `bash "<skill-directory>/scripts/generate.sh"`
-2. If a recorded method is unavailable, verify the affected capability, rerun the generator, read the updated selection, and use it. If the profile cannot be refreshed, use the verified method for the current task without treating the stale entry as valid.
+2. If a recorded method fails, verify the capability, rerun the generator, then read and use the updated entry. If refresh fails, use the verified method for this task and ignore the stale entry.
 
-Do not block the task when the profile cannot be read or refreshed. Use minimal task-specific discovery.
+If the profile cannot be read or refreshed, do not block the task; use minimal task-specific discovery.
 
-When changing the generators or capability scope, read [profile-format.md](references/profile-format.md) and keep its output example synchronized.
+When changing generators or capability scope, read [profile-format.md](references/profile-format.md) and keep its example synced.

@@ -29,17 +29,17 @@ settings/
 | acpx | `~/.acpx/config.json`, `~/.acpx/policies` |
 
 - Defaults: `~/.codex`, `~/.claude`, `~/.copilot`, `~/.gemini`, `~/.config`, `~/.agents`
-- Every target receives `settings/AGENTS.md`; Claude Code loads it through `settings/CLAUDE.md`
-- `*`: one link per Skill or agent file, so tool-managed entries (e.g., Claude `skills/synced`) coexist. Rerun install after adding or removing one; it also prunes dangling links
-- Install also generates `$AGENTS_HOME/context/local-environment.md` for the `local-environment` Skill; reinstall keeps lines you added, and uninstall keeps the file
+- Every target uses `settings/AGENTS.md`; Claude Code imports it via `settings/CLAUDE.md`
+- `*`: one link per Skill or agent file so tool-managed entries (e.g., Claude `skills/synced`) coexist. Rerun install after adding or removing entries; it also prunes dangling links
+- Install generates `$AGENTS_HOME/context/local-environment.md` for the `local-environment` Skill; reinstall preserves custom lines, and uninstall keeps the file
 - The `acpx` target also:
-  - Offers to run `npm install -g acpx` when `acpx` is missing and Node.js >= 22.13 with npm is available; otherwise it prints the command
-  - Sets `ACPX_CLAUDE_INCLUDE_USER_SETTINGS=1` so Claude sessions started by acpx load user settings. Bash appends a marked line to the login shell's profile (`~/.zshenv`, or the first of `~/.bash_profile`, `~/.bash_login`, `~/.profile`); PowerShell sets a user environment variable and writes `~/.acpx/.agents-settings-env`
-  - Leaves the variable alone when it is already set elsewhere. Uninstall removes only the marked line, or the variable whose marker file exists, and keeps the acpx CLI and session data
+  - Offers `npm install -g acpx` when `acpx` is missing and Node.js >= 22.13 with npm is installed (otherwise prints the command)
+  - Sets `ACPX_CLAUDE_INCLUDE_USER_SETTINGS=1` unless already set elsewhere, so acpx-started Claude sessions load user settings (Bash appends a marked line to `~/.zshenv`, or the first of `~/.bash_profile`, `~/.bash_login`, `~/.profile`; PowerShell sets a user env var and writes `~/.acpx/.agents-settings-env`)
+  - On uninstall, removes only that marked line or marker-tracked env var, keeping the acpx CLI and session data
 
 ## Personas
 
-Start a session as a persona with `claude --agent <persona>`, `copilot --agent <persona>`, or `agy --agent <persona>`. The Orchestrator starts the others as workers. Model choice and dispatch routes are in the [`agent-routing` Skill](settings/skills/agent-routing/SKILL.md).
+Launch a persona with `claude --agent <persona>`, `copilot --agent <persona>`, or `agy --agent <persona>`. Orchestrator dispatches the other personas as workers; see [`agent-routing`](settings/skills/agent-routing/SKILL.md) for model selection and routes.
 
 ## Install
 
