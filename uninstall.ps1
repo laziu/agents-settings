@@ -187,34 +187,6 @@ function Remove-DirectoryLinks {
     }
 }
 
-# Removes the variable only when install.ps1 left its marker and the value is still the one it set.
-function Remove-AcpxEnvironment {
-    param(
-        [Parameter(Mandatory = $true)][string]$Name,
-        [Parameter(Mandatory = $true)][string]$MarkerPath
-    )
-
-    if (-not (Test-Path -LiteralPath $MarkerPath)) {
-        Write-Host "MISS    $Name has no installer marker"
-        return
-    }
-
-    if ([Environment]::GetEnvironmentVariable($Name, "User") -eq "1") {
-        Write-Host "ENV     remove $Name (user environment)"
-        if (-not $DryRun) {
-            [Environment]::SetEnvironmentVariable($Name, $null, "User")
-        }
-    }
-    else {
-        Write-Host "KEEP    $Name was changed outside this installer"
-    }
-
-    Write-Host "REMOVE  $MarkerPath"
-    if (-not $DryRun) {
-        Remove-Item -LiteralPath $MarkerPath -Force
-    }
-}
-
 $script:UserProfile = [Environment]::GetFolderPath("UserProfile")
 if ([string]::IsNullOrWhiteSpace($script:UserProfile)) {
     $script:UserProfile = $env:USERPROFILE
@@ -228,6 +200,7 @@ $referencesSource = Join-Path $repoRoot "settings\references"
 $sharedAgentsSource = Join-Path $repoRoot "settings\agents\shared"
 $codexAgentsSource = Join-Path $repoRoot "settings\agents\codex"
 $acpxSource = Join-Path $repoRoot "settings\acpx"
+$acpxSetup = Join-Path $acpxSource "scripts\setup.ps1"
 
 $legacySkillLinks = Get-LegacyChildLinks -SourceDirectory $skillsSource -Kind Directory
 $legacyCodexAgentLinks = Get-LegacyChildLinks -SourceDirectory $codexAgentsSource -Kind File -Filter "*.toml"
@@ -310,5 +283,5 @@ if (($requested -contains "codex") -or ($requested -contains "opencode")) {
 if ($requested -contains "acpx") {
     Remove-LinkIfOwned -Source (Join-Path $acpxSource "config.json") -Destination (Join-Path $acpxHome "config.json")
     Remove-LinkIfOwned -Source (Join-Path $acpxSource "policies") -Destination (Join-Path $acpxHome "policies")
-    Remove-AcpxEnvironment -Name "ACPX_CLAUDE_INCLUDE_USER_SETTINGS" -MarkerPath (Join-Path $acpxHome ".agents-settings-env")
+    & $acpxSetup -Action Uninstall -MarkerPath (Join-Path $acpxHome ".agents-settings-env") -DryRun:$DryRun
 }

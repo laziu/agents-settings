@@ -260,87 +260,6 @@ function Add-ChildLinks {
     }
 }
 
-function Install-AcpxCli {
-    $installHint = "Install Node.js >= 22.13 with npm, then run: npm install -g acpx"
-
-    if ($null -ne (Get-Command acpx -ErrorAction SilentlyContinue)) {
-        Write-Host "OK      acpx $(acpx --version)"
-        return
-    }
-
-    if ($null -eq (Get-Command node -ErrorAction SilentlyContinue) -or $null -eq (Get-Command npm -ErrorAction SilentlyContinue)) {
-        Write-Host "NOTE    acpx not found and npm is unavailable. $installHint"
-        return
-    }
-
-    # Drop the "v" prefix and any prerelease suffix, which [version] cannot parse.
-    $nodeVersionText = "$(node --version)"
-    $nodeVersion = $null
-    $nodeVersionParsed = [version]::TryParse((($nodeVersionText -replace '^v') -split '[-+]')[0], [ref]$nodeVersion)
-    if (-not $nodeVersionParsed -or $nodeVersion -lt [version]"22.13.0") {
-        Write-Host "NOTE    acpx not found and Node.js '$nodeVersionText' is unsupported. $installHint"
-        return
-    }
-
-    if ($DryRun) {
-        Write-Host "INSTALL acpx (npm install -g acpx, after confirmation)"
-        return
-    }
-
-    if (-not [Environment]::UserInteractive -or [Console]::IsInputRedirected) {
-        Write-Host "NOTE    acpx not found. Run: npm install -g acpx"
-        return
-    }
-
-    try {
-        $reply = Read-Host "Install acpx globally with npm? [Y/n]"
-    }
-    catch {
-        # Read-Host throws under -NonInteractive.
-        Write-Host "NOTE    acpx not found. Run: npm install -g acpx"
-        return
-    }
-
-    if ($reply -match '^\s*(y|yes)?\s*$') {
-        npm install -g acpx
-        if ($LASTEXITCODE -ne 0) {
-            throw "npm install -g acpx failed with exit code $LASTEXITCODE"
-        }
-    }
-    else {
-        Write-Host "SKIP    acpx install declined. Run: npm install -g acpx"
-    }
-}
-
-# A user environment variable carries no ownership mark, so the marker file records that this installer set it.
-function Install-AcpxEnvironment {
-    param(
-        [Parameter(Mandatory = $true)][string]$Name,
-        [Parameter(Mandatory = $true)][string]$MarkerPath
-    )
-
-    $current = [Environment]::GetEnvironmentVariable($Name, "User")
-    if ($current -eq "1" -and (Test-Path -LiteralPath $MarkerPath)) {
-        Write-Host "OK      $Name=1 (user environment)"
-        return
-    }
-
-    if (-not [string]::IsNullOrEmpty($current)) {
-        Write-Host "KEEP    $Name is already set outside this installer"
-        return
-    }
-
-    Write-Host "ENV     $Name=1 (user environment)"
-    if ($DryRun) {
-        return
-    }
-
-    [Environment]::SetEnvironmentVariable($Name, "1", "User")
-    New-Item -ItemType Directory -Path (Split-Path -Parent $MarkerPath) -Force | Out-Null
-    Set-Content -LiteralPath $MarkerPath -Value "$Name=1 was set by agents-settings install.ps1"
-    Write-Host "NOTE    Restart open shells and agent sessions to load $Name"
-}
-
 $script:UserProfile = [Environment]::GetFolderPath("UserProfile")
 if ([string]::IsNullOrWhiteSpace($script:UserProfile)) {
     $script:UserProfile = $env:USERPROFILE
@@ -356,8 +275,8 @@ $referencesSource = Join-Path $repoRoot "settings\references"
 $sharedAgentsSource = Join-Path $repoRoot "settings\agents\shared"
 $codexAgentsSource = Join-Path $repoRoot "settings\agents\codex"
 $acpxSource = Join-Path $repoRoot "settings\acpx"
+$acpxSetup = Join-Path $acpxSource "scripts\setup.ps1"
 $localEnvironmentGenerator = Join-Path $skillsSource "local-environment\scripts\generate.ps1"
-
 
 $validTargets = @("codex", "claude", "copilot", "antigravity", "opencode", "acpx")
 $requested = @($Targets | ForEach-Object { $_.ToLowerInvariant() })
@@ -454,9 +373,7 @@ if (($requested -contains "codex") -or ($requested -contains "opencode")) {
 }
 
 if ($requested -contains "acpx") {
-    Install-AcpxCli
     Install-Link -Source (Join-Path $acpxSource "config.json") -Destination (Join-Path $acpxHome "config.json") -Kind File
     Install-Link -Source (Join-Path $acpxSource "policies") -Destination (Join-Path $acpxHome "policies") -Kind Directory
-    # acpx reads this from its own environment; config.json has no equivalent key.
-    Install-AcpxEnvironment -Name "ACPX_CLAUDE_INCLUDE_USER_SETTINGS" -MarkerPath (Join-Path $acpxHome ".agents-settings-env")
+    & $acpxSetup -Action Install -MarkerPath (Join-Path $acpxHome ".agents-settings-env") -DryRun:$DryRun
 }

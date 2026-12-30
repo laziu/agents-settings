@@ -221,27 +221,6 @@ remove_directory_links() {
   done <<< "$legacy_specs"
 }
 
-# Removes only the exact line install.sh appended; any other setting of the variable stays.
-remove_acpx_env() {
-  local file="$1"
-  local remaining
-
-  if [ ! -f "$file" ] || ! grep -qxF "$ACPX_ENV_LINE" "$file"; then
-    return
-  fi
-
-  printf 'ENV     %s -= %s\n' "$file" "$ACPX_ENV_LINE"
-  if [ "$DRY_RUN" -eq 1 ]; then
-    return
-  fi
-
-  remaining="$(mktemp)"
-  grep -vxF "$ACPX_ENV_LINE" "$file" > "$remaining" || true
-  # Write through the existing file to keep its mode and any symlink.
-  cat "$remaining" > "$file"
-  rm "$remaining"
-}
-
 PROFILE_HOME="${HOME:?HOME is required}"
 CODEX_HOME="${CODEX_HOME:-$PROFILE_HOME/.codex}"
 CLAUDE_CONFIG_DIR="${CLAUDE_CONFIG_DIR:-$PROFILE_HOME/.claude}"
@@ -251,20 +230,8 @@ OPENCODE_CONFIG_HOME="${XDG_CONFIG_HOME:-$PROFILE_HOME/.config}/opencode"
 AGENTS_HOME="${AGENTS_HOME:-$PROFILE_HOME/.agents}"
 ACPX_HOME="$PROFILE_HOME/.acpx"
 
-ACPX_ENV_NAME="ACPX_CLAUDE_INCLUDE_USER_SETTINGS"
-ACPX_ENV_LINE="export $ACPX_ENV_NAME=1 # agents-settings:acpx"
-# Every file install.sh may have chosen; the shell setup can change between install and uninstall.
-ACPX_ENV_FILES=(
-  "$PROFILE_HOME/.zshenv"
-  "$PROFILE_HOME/.bash_profile"
-  "$PROFILE_HOME/.bash_login"
-  "$PROFILE_HOME/.profile"
-)
-if [ -n "${ZDOTDIR:-}" ] && [ "$ZDOTDIR" != "$PROFILE_HOME" ]; then
-  ACPX_ENV_FILES+=("$ZDOTDIR/.zshenv")
-fi
-
 ACPX_SOURCE="$ROOT/settings/acpx"
+ACPX_SETUP="$ACPX_SOURCE/scripts/setup.sh"
 POLICY_SOURCE="$ROOT/settings/AGENTS.md"
 CLAUDE_POLICY_SOURCE="$ROOT/settings/CLAUDE.md"
 SKILLS_SOURCE="$ROOT/settings/skills"
@@ -332,7 +299,9 @@ fi
 if has_target acpx; then
   remove_link_if_owned "$ACPX_SOURCE/config.json" "$ACPX_HOME/config.json"
   remove_link_if_owned "$ACPX_SOURCE/policies" "$ACPX_HOME/policies"
-  for acpx_env_file in "${ACPX_ENV_FILES[@]}"; do
-    remove_acpx_env "$acpx_env_file"
-  done
+  if [ "$DRY_RUN" -eq 1 ]; then
+    bash "$ACPX_SETUP" --uninstall --dry-run
+  else
+    bash "$ACPX_SETUP" --uninstall
+  fi
 fi
