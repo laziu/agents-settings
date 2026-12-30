@@ -1,6 +1,6 @@
 {
   "defaultAgent": "claude",
   "agents": {
-    "antigravity": { "argv": ["agy", "acp"] }
+    "antigravity": { "argv": ["agy", "acp", "--sandbox"] }
   }
 }

@@ -1,0 +1,21 @@
+{
+  "enableTerminalSandbox": true,
+  "toolPermission": "proceed-in-sandbox",
+  "permissions": {
+    "allow": [
+      "read_file({{HOME}}/Sources)",
+      "read_file({{HOME}}/Assets)",
+      "read_file({{HOME}}/.config/agents-settings)",
+      "read_file({{HOME}}/.agents)",
+      "read_url(*)"
+    ],
+    "ask": [
+      "read_file({{HOME}}/.ssh)",
+      "write_file({{HOME}}/.ssh)",
+      "read_file({{HOME}}/.gnupg)",
+      "write_file({{HOME}}/.gnupg)",
+      "read_file({{HOME}}/.config/gh)",
+      "write_file({{HOME}}/.config/gh)"
+    ]
+  }
+}
