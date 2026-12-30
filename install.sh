@@ -296,74 +296,6 @@ link_children() {
   done
 }
 
-install_acpx_cli() {
-  local install_hint="Install Node.js >= 22.13 with npm, then run: npm install -g acpx"
-  local reply
-
-  if command -v acpx >/dev/null 2>&1; then
-    printf 'OK      acpx %s\n' "$(acpx --version)"
-    return
-  fi
-
-  if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
-    printf 'NOTE    acpx not found and npm is unavailable. %s\n' "$install_hint"
-    return
-  fi
-
-  if ! node -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major > 22 || (major === 22 && minor >= 13) ? 0 : 1)'; then
-    printf 'NOTE    acpx not found and Node.js %s is too old. %s\n' "$(node --version)" "$install_hint"
-    return
-  fi
-
-  if [ "$DRY_RUN" -eq 1 ]; then
-    printf 'INSTALL acpx (npm install -g acpx, after confirmation)\n'
-    return
-  fi
-
-  if [ ! -t 0 ]; then
-    printf 'NOTE    acpx not found. Run: npm install -g acpx\n'
-    return
-  fi
-
-  read -r -p "Install acpx globally with npm? [Y/n] " reply || reply=n
-  case "$reply" in
-    ""|[Yy]|[Yy][Ee][Ss])
-      npm install -g acpx
-      ;;
-    *)
-      printf 'SKIP    acpx install declined. Run: npm install -g acpx\n'
-      ;;
-  esac
-}
-
-# Only the exact marked line is owned, so uninstall never removes a user-managed setting.
-install_acpx_env() {
-  local file="$1"
-
-  if [ -f "$file" ] && grep -qxF "$ACPX_ENV_LINE" "$file"; then
-    printf 'OK      %s sets %s\n' "$file" "$ACPX_ENV_NAME"
-    return
-  fi
-
-  # A value of 1 in the current shell may come from this installer's own line, so it does not count.
-  if [ "${!ACPX_ENV_NAME:-1}" != "1" ] || { [ -f "$file" ] && grep -q "$ACPX_ENV_NAME" "$file"; }; then
-    printf 'KEEP    %s is already set outside this installer\n' "$ACPX_ENV_NAME"
-    return
-  fi
-
-  printf 'ENV     %s += %s\n' "$file" "$ACPX_ENV_LINE"
-  if [ "$DRY_RUN" -eq 1 ]; then
-    return
-  fi
-
-  mkdir -p "$(dirname "$file")"
-  if [ -s "$file" ] && [ -n "$(tail -c 1 "$file")" ]; then
-    printf '\n' >> "$file"
-  fi
-  printf '%s\n' "$ACPX_ENV_LINE" >> "$file"
-  printf 'NOTE    Restart open shells and agent sessions to load %s\n' "$ACPX_ENV_NAME"
-}
-
 PROFILE_HOME="${HOME:?HOME is required}"
 CODEX_HOME="${CODEX_HOME:-$PROFILE_HOME/.codex}"
 CLAUDE_CONFIG_DIR="${CLAUDE_CONFIG_DIR:-$PROFILE_HOME/.claude}"
@@ -373,33 +305,9 @@ OPENCODE_CONFIG_HOME="${XDG_CONFIG_HOME:-$PROFILE_HOME/.config}/opencode"
 AGENTS_HOME="${AGENTS_HOME:-$PROFILE_HOME/.agents}"
 ACPX_HOME="$PROFILE_HOME/.acpx"
 
-# acpx reads this from its own environment; config.json has no equivalent key.
-ACPX_ENV_NAME="ACPX_CLAUDE_INCLUDE_USER_SETTINGS"
-ACPX_ENV_LINE="export $ACPX_ENV_NAME=1 # agents-settings:acpx"
-# Pick the file the login shell actually reads. uninstall.sh scans every candidate listed here.
-ACPX_ENV_FILE="$PROFILE_HOME/.profile"
-case "$(basename "${SHELL:-}")" in
-  zsh)
-    # A top-level zsh reads ~/.zshenv even when that file is what sets ZDOTDIR.
-    if [ -f "$PROFILE_HOME/.zshenv" ] && grep -q 'ZDOTDIR' "$PROFILE_HOME/.zshenv"; then
-      ACPX_ENV_FILE="$PROFILE_HOME/.zshenv"
-    else
-      ACPX_ENV_FILE="${ZDOTDIR:-$PROFILE_HOME}/.zshenv"
-    fi
-    ;;
-  *)
-    # A bash login shell reads only the first of these that exists.
-    for candidate in .bash_profile .bash_login; do
-      if [ -f "$PROFILE_HOME/$candidate" ]; then
-        ACPX_ENV_FILE="$PROFILE_HOME/$candidate"
-        break
-      fi
-    done
-    ;;
-esac
-
 SETTINGS_ROOT="$ROOT/settings"
 ACPX_SOURCE="$ROOT/settings/acpx"
+ACPX_SETUP="$ACPX_SOURCE/scripts/setup.sh"
 POLICY_SOURCE="$ROOT/settings/AGENTS.md"
 CLAUDE_POLICY_SOURCE="$ROOT/settings/CLAUDE.md"
 SKILLS_SOURCE="$ROOT/settings/skills"
@@ -473,8 +381,11 @@ if has_target codex || has_target opencode; then
 fi
 
 if has_target acpx; then
-  install_acpx_cli
   link_path "$ACPX_SOURCE/config.json" "$ACPX_HOME/config.json"
   link_path "$ACPX_SOURCE/policies" "$ACPX_HOME/policies"
-  install_acpx_env "$ACPX_ENV_FILE"
+  if [ "$DRY_RUN" -eq 1 ]; then
+    bash "$ACPX_SETUP" --install --dry-run
+  else
+    bash "$ACPX_SETUP" --install
+  fi
 fi

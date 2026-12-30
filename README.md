@@ -14,6 +14,7 @@ settings/
   references/*.md           optional shared profile references
   acpx/config.json          acpx agent registry and defaults
   acpx/policies/*.json      acpx permission policies
+  acpx/scripts/             acpx CLI install and environment helpers (setup.sh, setup.ps1)
 {install|uninstall}.{ps1|sh}
 ```
 
@@ -32,7 +33,7 @@ settings/
 - Every target uses `settings/AGENTS.md`; Claude Code imports it via `settings/CLAUDE.md`
 - `*`: one link per Skill or agent file so tool-managed entries (e.g., Claude `skills/synced`) coexist. Rerun install after adding or removing entries; it also prunes dangling links
 - Install generates `$AGENTS_HOME/context/local-environment.md` for the `local-environment` Skill; reinstall preserves custom lines, and uninstall keeps the file
-- The `acpx` target also:
+- The `acpx` target also runs `settings/acpx/scripts/setup.{sh,ps1}`:
   - Offers `npm install -g acpx` when `acpx` is missing and Node.js >= 22.13 with npm is installed (otherwise prints the command)
   - Sets `ACPX_CLAUDE_INCLUDE_USER_SETTINGS=1` unless already set elsewhere, so acpx-started Claude sessions load user settings (Bash appends a marked line to `~/.zshenv`, or the first of `~/.bash_profile`, `~/.bash_login`, `~/.profile`; PowerShell sets a user env var and writes `~/.acpx/.agents-settings-env`)
   - On uninstall, removes only that marked line or marker-tracked env var, keeping the acpx CLI and session data
