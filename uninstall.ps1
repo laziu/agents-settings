@@ -201,6 +201,7 @@ $sharedAgentsSource = Join-Path $repoRoot "settings\agents\shared"
 $codexAgentsSource = Join-Path $repoRoot "settings\agents\codex"
 $acpxSource = Join-Path $repoRoot "settings\acpx"
 $acpxSetup = Join-Path $acpxSource "scripts\setup.ps1"
+$antigravitySettingsSync = Join-Path $repoRoot "settings\antigravity\scripts\sync.ps1"
 
 $legacySkillLinks = Get-LegacyChildLinks -SourceDirectory $skillsSource -Kind Directory
 $legacyCodexAgentLinks = Get-LegacyChildLinks -SourceDirectory $codexAgentsSource -Kind File -Filter "*.toml"
@@ -259,6 +260,7 @@ if ($requested -contains "antigravity") {
     Remove-DirectoryLinks -SourceDirectory $referencesSource -DestinationDirectory (Join-Path $antigravityHome "references")
     Remove-DirectoryLinks -SourceDirectory $skillsSource -DestinationDirectory (Join-Path $antigravityHome "skills") -LegacyLinks $legacySkillLinks
     Remove-DirectoryLinks -SourceDirectory $sharedAgentsSource -DestinationDirectory (Join-Path $antigravityHome "agents") -LegacyLinks $legacySharedAgentLinks
+    & $antigravitySettingsSync -Action Uninstall -SettingsPath (Join-Path $antigravityHome "antigravity-cli\settings.json") -DryRun:$DryRun
 }
 
 if ($requested -contains "opencode") {

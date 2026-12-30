@@ -232,6 +232,7 @@ ACPX_HOME="$PROFILE_HOME/.acpx"
 
 ACPX_SOURCE="$ROOT/settings/acpx"
 ACPX_SETUP="$ACPX_SOURCE/scripts/setup.sh"
+ANTIGRAVITY_SETTINGS_SYNC="$ROOT/settings/antigravity/scripts/sync.sh"
 POLICY_SOURCE="$ROOT/settings/AGENTS.md"
 CLAUDE_POLICY_SOURCE="$ROOT/settings/CLAUDE.md"
 SKILLS_SOURCE="$ROOT/settings/skills"
@@ -274,6 +275,11 @@ if has_target antigravity; then
   remove_directory_links "$REFERENCES_SOURCE" "$GEMINI_CONFIG_DIR/references"
   remove_directory_links "$SKILLS_SOURCE" "$GEMINI_CONFIG_DIR/skills" "$LEGACY_SKILL_LINKS"
   remove_directory_links "$SHARED_AGENTS_SOURCE" "$GEMINI_CONFIG_DIR/agents" "$LEGACY_SHARED_AGENT_LINKS"
+  if [ "$DRY_RUN" -eq 1 ]; then
+    bash "$ANTIGRAVITY_SETTINGS_SYNC" --uninstall --settings-path "$GEMINI_CONFIG_DIR/antigravity-cli/settings.json" --dry-run
+  else
+    bash "$ANTIGRAVITY_SETTINGS_SYNC" --uninstall --settings-path "$GEMINI_CONFIG_DIR/antigravity-cli/settings.json"
+  fi
 fi
 
 if has_target opencode; then

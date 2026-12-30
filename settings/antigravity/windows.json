@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "command(regex:rg( [^;&|`$]*)?)",
+      "command(regex:jq( [^;&|`$]*)?)",
+      "command(regex:git (status|diff|log|show|rev-parse)( [^;&|`$]*)?)",
+      "command(regex:(?i)(Get-ChildItem|Get-Location|Select-String|Select-Object|Measure-Object|Sort-Object)( [^;&|`$]*)?)",
+      "command(regex:(?i)where(\\.exe)?( [^;&|`$]*)?)",
+      "command(regex:(?i)orca(\\.exe)? (orchestration|agent|skills get|status|chat)( [^;&|`$]*)?)",
+      "unsandboxed(regex:(?i)orca(\\.exe)? (orchestration|agent|skills get|status|chat)( [^;&|`$]*)?)",
+      "read_file({{TEMP}})"
+    ],
+    "ask": [
+      "command(regex:(?i)rm -rf( .*)?)",
+      "command(regex:(?i)Remove-Item .*-Recurse.*)"
+    ]
+  }
+}

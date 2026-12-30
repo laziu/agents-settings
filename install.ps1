@@ -276,6 +276,7 @@ $sharedAgentsSource = Join-Path $repoRoot "settings\agents\shared"
 $codexAgentsSource = Join-Path $repoRoot "settings\agents\codex"
 $acpxSource = Join-Path $repoRoot "settings\acpx"
 $acpxSetup = Join-Path $acpxSource "scripts\setup.ps1"
+$antigravitySettingsSync = Join-Path $repoRoot "settings\antigravity\scripts\sync.ps1"
 $localEnvironmentGenerator = Join-Path $skillsSource "local-environment\scripts\generate.ps1"
 
 $validTargets = @("codex", "claude", "copilot", "antigravity", "opencode", "acpx")
@@ -362,6 +363,7 @@ if ($requested -contains "antigravity") {
     Install-Link -Source $referencesSource -Destination (Join-Path $antigravityHome "references") -Kind Directory
     Add-ChildLinks -SourceDirectory $skillsSource -DestinationDirectory (Join-Path $antigravityHome "skills")
     Add-ChildLinks -SourceDirectory $sharedAgentsSource -DestinationDirectory (Join-Path $antigravityHome "agents")
+    & $antigravitySettingsSync -Action Install -SettingsPath (Join-Path $antigravityHome "antigravity-cli\settings.json") -DryRun:$DryRun
 }
 
 if ($requested -contains "opencode") {

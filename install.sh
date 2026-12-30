@@ -308,6 +308,7 @@ ACPX_HOME="$PROFILE_HOME/.acpx"
 SETTINGS_ROOT="$ROOT/settings"
 ACPX_SOURCE="$ROOT/settings/acpx"
 ACPX_SETUP="$ACPX_SOURCE/scripts/setup.sh"
+ANTIGRAVITY_SETTINGS_SYNC="$ROOT/settings/antigravity/scripts/sync.sh"
 POLICY_SOURCE="$ROOT/settings/AGENTS.md"
 CLAUDE_POLICY_SOURCE="$ROOT/settings/CLAUDE.md"
 SKILLS_SOURCE="$ROOT/settings/skills"
@@ -370,6 +371,11 @@ if has_target antigravity; then
   link_path "$REFERENCES_SOURCE" "$GEMINI_CONFIG_DIR/references"
   link_children "$SKILLS_SOURCE" "$GEMINI_CONFIG_DIR/skills"
   link_children "$SHARED_AGENTS_SOURCE" "$GEMINI_CONFIG_DIR/agents"
+  if [ "$DRY_RUN" -eq 1 ]; then
+    bash "$ANTIGRAVITY_SETTINGS_SYNC" --install --settings-path "$GEMINI_CONFIG_DIR/antigravity-cli/settings.json" --dry-run
+  else
+    bash "$ANTIGRAVITY_SETTINGS_SYNC" --install --settings-path "$GEMINI_CONFIG_DIR/antigravity-cli/settings.json"
+  fi
 fi
 
 if has_target opencode; then
