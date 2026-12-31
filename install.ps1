@@ -212,6 +212,40 @@ function Assert-SymbolicLinkPrivilege {
     }
 }
 
+# Remove repo-owned links from a legacy location when a target migrates paths.
+function Remove-SettingsLinks {
+    param([string]$DestinationDirectory)
+
+    $destinationFull = [System.IO.Path]::GetFullPath($DestinationDirectory)
+    $existing = Get-Item -LiteralPath $destinationFull -Force -ErrorAction SilentlyContinue
+    if ($null -eq $existing) {
+        return
+    }
+
+    if ($null -ne (Get-ReparseTarget $existing)) {
+        if (Test-SettingsLink $existing) {
+            Write-Host "REMOVE  $destinationFull"
+            if (-not $DryRun) {
+                Remove-Item -LiteralPath $destinationFull -Force
+            }
+        }
+        return
+    }
+
+    if (-not $existing.PSIsContainer) {
+        return
+    }
+
+    foreach ($child in @(Get-ChildItem -LiteralPath $destinationFull -Force)) {
+        if (Test-SettingsLink $child) {
+            Write-Host "REMOVE  $($child.FullName)"
+            if (-not $DryRun) {
+                Remove-Item -LiteralPath $child.FullName -Force
+            }
+        }
+    }
+}
+
 # Link each child separately so tool-managed entries can share the directory.
 function Add-ChildLinks {
     param(
@@ -361,8 +395,10 @@ if ($requested -contains "copilot") {
 if ($requested -contains "antigravity") {
     Install-Link -Source $policySource -Destination (Join-Path $antigravityHome "GEMINI.md") -Kind File
     Install-Link -Source $referencesSource -Destination (Join-Path $antigravityHome "references") -Kind Directory
-    Add-ChildLinks -SourceDirectory $skillsSource -DestinationDirectory (Join-Path $antigravityHome "skills")
-    Add-ChildLinks -SourceDirectory $sharedAgentsSource -DestinationDirectory (Join-Path $antigravityHome "agents")
+    Remove-SettingsLinks -DestinationDirectory (Join-Path $antigravityHome "skills")
+    Remove-SettingsLinks -DestinationDirectory (Join-Path $antigravityHome "agents")
+    Add-ChildLinks -SourceDirectory $skillsSource -DestinationDirectory (Join-Path $antigravityHome "config\skills")
+    Add-ChildLinks -SourceDirectory $sharedAgentsSource -DestinationDirectory (Join-Path $antigravityHome "config\agents")
     & $antigravitySettingsSync -Action Install -SettingsPath (Join-Path $antigravityHome "antigravity-cli\settings.json") -DryRun:$DryRun
 }
 

@@ -273,8 +273,14 @@ fi
 if has_target antigravity; then
   remove_link_if_owned "$POLICY_SOURCE" "$GEMINI_CONFIG_DIR/GEMINI.md"
   remove_directory_links "$REFERENCES_SOURCE" "$GEMINI_CONFIG_DIR/references"
-  remove_directory_links "$SKILLS_SOURCE" "$GEMINI_CONFIG_DIR/skills" "$LEGACY_SKILL_LINKS"
-  remove_directory_links "$SHARED_AGENTS_SOURCE" "$GEMINI_CONFIG_DIR/agents" "$LEGACY_SHARED_AGENT_LINKS"
+  remove_directory_links "$SKILLS_SOURCE" "$GEMINI_CONFIG_DIR/config/skills" "$LEGACY_SKILL_LINKS"
+  remove_directory_links "$SHARED_AGENTS_SOURCE" "$GEMINI_CONFIG_DIR/config/agents" "$LEGACY_SHARED_AGENT_LINKS"
+  if [ -e "$GEMINI_CONFIG_DIR/skills" ] || [ -L "$GEMINI_CONFIG_DIR/skills" ]; then
+    remove_directory_links "$SKILLS_SOURCE" "$GEMINI_CONFIG_DIR/skills" "$LEGACY_SKILL_LINKS"
+  fi
+  if [ -e "$GEMINI_CONFIG_DIR/agents" ] || [ -L "$GEMINI_CONFIG_DIR/agents" ]; then
+    remove_directory_links "$SHARED_AGENTS_SOURCE" "$GEMINI_CONFIG_DIR/agents" "$LEGACY_SHARED_AGENT_LINKS"
+  fi
   if [ "$DRY_RUN" -eq 1 ]; then
     bash "$ANTIGRAVITY_SETTINGS_SYNC" --uninstall --settings-path "$GEMINI_CONFIG_DIR/antigravity-cli/settings.json" --dry-run
   else

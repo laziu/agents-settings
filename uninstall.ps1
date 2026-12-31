@@ -258,8 +258,16 @@ if ($requested -contains "copilot") {
 if ($requested -contains "antigravity") {
     Remove-LinkIfOwned -Source $policySource -Destination (Join-Path $antigravityHome "GEMINI.md")
     Remove-DirectoryLinks -SourceDirectory $referencesSource -DestinationDirectory (Join-Path $antigravityHome "references")
-    Remove-DirectoryLinks -SourceDirectory $skillsSource -DestinationDirectory (Join-Path $antigravityHome "skills") -LegacyLinks $legacySkillLinks
-    Remove-DirectoryLinks -SourceDirectory $sharedAgentsSource -DestinationDirectory (Join-Path $antigravityHome "agents") -LegacyLinks $legacySharedAgentLinks
+    Remove-DirectoryLinks -SourceDirectory $skillsSource -DestinationDirectory (Join-Path $antigravityHome "config\skills") -LegacyLinks $legacySkillLinks
+    Remove-DirectoryLinks -SourceDirectory $sharedAgentsSource -DestinationDirectory (Join-Path $antigravityHome "config\agents") -LegacyLinks $legacySharedAgentLinks
+    $legacyAntigravitySkills = Join-Path $antigravityHome "skills"
+    if (Test-Path -LiteralPath $legacyAntigravitySkills) {
+        Remove-DirectoryLinks -SourceDirectory $skillsSource -DestinationDirectory $legacyAntigravitySkills -LegacyLinks $legacySkillLinks
+    }
+    $legacyAntigravityAgents = Join-Path $antigravityHome "agents"
+    if (Test-Path -LiteralPath $legacyAntigravityAgents) {
+        Remove-DirectoryLinks -SourceDirectory $sharedAgentsSource -DestinationDirectory $legacyAntigravityAgents -LegacyLinks $legacySharedAgentLinks
+    }
     & $antigravitySettingsSync -Action Uninstall -SettingsPath (Join-Path $antigravityHome "antigravity-cli\settings.json") -DryRun:$DryRun
 }
 

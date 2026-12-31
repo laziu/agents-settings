@@ -27,7 +27,7 @@ settings/
 | Codex CLI | `$CODEX_HOME/AGENTS.md`, `$CODEX_HOME/references`, `$CODEX_HOME/agents/*`, `$AGENTS_HOME/skills/*` |
 | Claude Code | `$CLAUDE_CONFIG_DIR/AGENTS.md`, `$CLAUDE_CONFIG_DIR/CLAUDE.md`, `$CLAUDE_CONFIG_DIR/references`, `$CLAUDE_CONFIG_DIR/skills/*`, `$CLAUDE_CONFIG_DIR/agents/*` |
 | GitHub Copilot CLI | `$COPILOT_HOME/copilot-instructions.md`, `$COPILOT_HOME/references`, `$COPILOT_HOME/skills/*`, `$COPILOT_HOME/agents/*` |
-| Antigravity | `$GEMINI_CONFIG_DIR/GEMINI.md`, `$GEMINI_CONFIG_DIR/references`, `$GEMINI_CONFIG_DIR/skills/*`, `$GEMINI_CONFIG_DIR/agents/*` |
+| Antigravity | `$GEMINI_CONFIG_DIR/GEMINI.md`, `$GEMINI_CONFIG_DIR/references`, `$GEMINI_CONFIG_DIR/config/skills/*`, `$GEMINI_CONFIG_DIR/config/agents/*` |
 | OpenCode | `$XDG_CONFIG_HOME/opencode/AGENTS.md`, `$AGENTS_HOME/skills/*` |
 | acpx | `~/.acpx/config.json`, `~/.acpx/policies` |
 

@@ -256,6 +256,35 @@ is_settings_link() {
   return 1
 }
 
+# Remove repo-owned links from a legacy location when a target migrates paths.
+remove_settings_links() {
+  local destination_dir="$1"
+  local entry
+
+  if [ -L "$destination_dir" ]; then
+    if is_settings_link "$destination_dir"; then
+      printf 'REMOVE  %s\n' "$destination_dir"
+      if [ "$DRY_RUN" -ne 1 ]; then
+        rm "$destination_dir"
+      fi
+    fi
+    return
+  fi
+
+  if [ ! -d "$destination_dir" ]; then
+    return
+  fi
+
+  for entry in "$destination_dir"/*; do
+    if is_settings_link "$entry"; then
+      printf 'REMOVE  %s\n' "$entry"
+      if [ "$DRY_RUN" -ne 1 ]; then
+        rm "$entry"
+      fi
+    fi
+  done
+}
+
 # Link each child separately so tool-managed entries can share the directory.
 link_children() {
   local source_dir="$1"
@@ -369,8 +398,10 @@ fi
 if has_target antigravity; then
   link_path "$POLICY_SOURCE" "$GEMINI_CONFIG_DIR/GEMINI.md"
   link_path "$REFERENCES_SOURCE" "$GEMINI_CONFIG_DIR/references"
-  link_children "$SKILLS_SOURCE" "$GEMINI_CONFIG_DIR/skills"
-  link_children "$SHARED_AGENTS_SOURCE" "$GEMINI_CONFIG_DIR/agents"
+  remove_settings_links "$GEMINI_CONFIG_DIR/skills"
+  remove_settings_links "$GEMINI_CONFIG_DIR/agents"
+  link_children "$SKILLS_SOURCE" "$GEMINI_CONFIG_DIR/config/skills"
+  link_children "$SHARED_AGENTS_SOURCE" "$GEMINI_CONFIG_DIR/config/agents"
   if [ "$DRY_RUN" -eq 1 ]; then
     bash "$ANTIGRAVITY_SETTINGS_SYNC" --install --settings-path "$GEMINI_CONFIG_DIR/antigravity-cli/settings.json" --dry-run
   else
