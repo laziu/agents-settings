@@ -7,6 +7,12 @@
       "read_file({{HOME}}/Assets)",
       "read_file({{HOME}}/.config/agents-settings)",
       "read_file({{HOME}}/.agents)",
+      "write_file({{HOME}}/.agents/context)",
+      "read_file({{HOME}}/.acpx/policies)",
+      "read_file({{HOME}}/.gemini/antigravity-cli/builtin)",
+      "read_file({{HOME}}/.gemini/antigravity/builtin)",
+      "read_file({{HOME}}/.orca/agent-session-attachments)",
+      "write_file({{HOME}}/.orca/chat-scratch)",
       "read_url(*)"
     ],
     "ask": [
